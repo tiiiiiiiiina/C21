@@ -38,7 +38,9 @@
         <button type="submit">保存</button>
       </form>
     </section>
-    <% if (blogs.length === 0 && searchTerm) { %>
+    <% if (loadError) { %>
+    <p role="alert">ブログを読み込めませんでした。時間をおいて再読み込みしてください。</p>
+    <% } else if (blogs.length === 0 && searchTerm) { %>
     <p>「<%= searchTerm %>」に一致する記事はありません。</p>
     <% } else if (blogs.length === 0) { %>
     <p>記事はまだありません。</p>

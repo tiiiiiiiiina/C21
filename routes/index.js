@@ -12,10 +12,10 @@ router.get("/", async function (req, res, next) {
       : 'SELECT id, "タイトル", "投稿日", "内容" FROM public."ブログ情報" ORDER BY "投稿日" DESC, id DESC';
     const params = searchTerm ? [`%${searchTerm}%`] : [];
     const result = await pool.query(sql, params);
-    res.render("index", { blogs: result.rows, searchTerm: searchTerm });
+    res.render("index", { blogs: result.rows, searchTerm, loadError: false });
   } catch (error) {
     console.error('Error fetching blog posts:', error.message);
-    res.status(500).send("ブログの取得に失敗しました。DB接続設定とテーブル名を確認してください。");
+    res.status(500).render("index", { blogs: [], searchTerm, loadError: true });
   }
 });
 
