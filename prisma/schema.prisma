@@ -18,3 +18,12 @@ model Point {
   studentNum Int
   grade Int 
 }
+
+model Blog {
+  id      Int      @id @default(autoincrement())
+  title   String   @map("タイトル")
+  date    DateTime @db.Date @map("投稿日")
+  content String   @map("内容")
+
+  @@map("ブログ情報")
+}
