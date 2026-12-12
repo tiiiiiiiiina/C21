@@ -1,0 +1,55 @@
+<!--views/index.ejs-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>ブログ一覧</h1>
+    <section class="card">
+      <h2>記事を検索</h2>
+      <form action="/search" method="GET">
+        <label>
+          タイトル・内容:
+          <input type="search" name="q" value="<%= searchTerm %>" />
+        </label>
+        <button type="submit">検索</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>新しいブログを追加</h2>
+      <form action="/create" method="POST">
+        <label>
+          タイトル:
+          <input type="text" name="title" required />
+        </label>
+        <br />
+        <label>
+          投稿日:
+          <input type="date" name="date" required />
+        </label>
+        <br />
+        <label>
+          内容:
+          <textarea name="content" required></textarea>
+        </label>
+        <br />
+        <button type="submit">保存</button>
+      </form>
+    </section>
+    <% if (blogs.length === 0 && searchTerm) { %>
+    <p>「<%= searchTerm %>」に一致する記事はありません。</p>
+    <% } else if (blogs.length === 0) { %>
+    <p>記事はまだありません。</p>
+    <% } %>
+    <% for(let i = 0; i < blogs.length; i++) { %>
+    <div class="card">
+      <p>ID: <%= blogs[i].id %></p>
+      <h1><%= blogs[i]["タイトル"] %></h1>
+      <p><%= blogs[i]["投稿日"] %></p>
+      <p><%= blogs[i]["内容"] %></p>
+    </div>
+    <% } %>
+  </body>
+</html>
