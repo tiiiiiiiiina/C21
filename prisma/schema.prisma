@@ -18,4 +18,3 @@ model Point {
   studentNum Int
   grade Int 
 }
-xz
